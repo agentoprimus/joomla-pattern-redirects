@@ -1,0 +1,1 @@
+-- First version. Joomla needs this file to know which later changes are missing.

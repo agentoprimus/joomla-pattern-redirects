@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fields name="filter">
+		<field name="search" type="text" inputmode="search" label="JSEARCH_FILTER" hint="JSEARCH_FILTER" />
+		<field name="published" type="status" label="JSTATUS" optionsFilter="*,0,1,-2" class="js-select-submit-on-change">
+			<option value="">JOPTION_SELECT_PUBLISHED</option>
+		</field>
+		<field name="type" type="list" label="COM_PATTERNREDIRECTS_TYPE" class="js-select-submit-on-change">
+			<option value="">COM_PATTERNREDIRECTS_SELECT_TYPE</option>
+			<option value="wildcard">COM_PATTERNREDIRECTS_TYPE_WILDCARD</option>
+			<option value="exact">COM_PATTERNREDIRECTS_TYPE_EXACT</option>
+			<option value="regex">COM_PATTERNREDIRECTS_TYPE_REGEX</option>
+		</field>
+	</fields>
+	<fields name="list">
+		<field name="fullordering" type="list" label="JGLOBAL_SORT_BY" class="js-select-submit-on-change" default="a.ordering ASC" validate="options">
+			<option value="">JGLOBAL_SORT_BY</option>
+			<option value="a.ordering ASC">JGRID_HEADING_ORDERING_ASC</option>
+			<option value="a.ordering DESC">JGRID_HEADING_ORDERING_DESC</option>
+			<option value="a.hits DESC">JGLOBAL_HITS_DESC</option>
+			<option value="a.hits ASC">JGLOBAL_HITS_ASC</option>
+			<option value="a.id DESC">JGRID_HEADING_ID_DESC</option>
+			<option value="a.id ASC">JGRID_HEADING_ID_ASC</option>
+		</field>
+		<field name="limit" type="limitbox" label="JGLOBAL_LIST_LIMIT" default="25" class="js-select-submit-on-change" />
+	</fields>
+</form>

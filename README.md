@@ -1,0 +1,52 @@
+# Pattern Redirects
+
+Redirects for Joomla 5 and 6 that work on many addresses at once. One rule sends everything under `/wiki/` to the same page under `/docs/`:
+
+| Old address | New address |
+|---|---|
+| `/wiki/*` | `/docs/$1` |
+
+Joomla's own Redirects component handles single addresses. This one adds wildcards and regular expressions, and can take over rules from ReDJ, sh404SEF and JoomSEF, which were made for Joomla 3.
+
+![The rules list with the test box](docs/rules.png)
+
+## What it does
+
+- **Three kinds of rules:** exact address, wildcards (`*`), regular expression. The first enabled rule in the list that fits is used.
+- **Safe by default:** a rule is used only when Joomla finds no page at the address. You can change that per rule.
+- **Test box:** type an address and see where the rules would send a visitor, without changing anything.
+- **No endless loops:** if rules, or rules and Joomla together, send a visitor in a circle, it stops after a few steps. The test box warns you.
+- **301, 302, 307, 308,** or 410 for pages that are gone for good.
+- **Import with a preview** from CSV files and from the tables that ReDJ, sh404SEF and JoomSEF left in your database. Those tables are only read. Imported rules stay switched off unless you tick the box.
+- Your visitors' addresses are not sent anywhere. There is no tracking. After a redirect, a technical cookie remembers the last steps for ten seconds, only to notice circles.
+
+![Import with preview](docs/import.png)
+
+## Install
+
+1. Download `pkg_patternredirects_v….zip` from the releases page.
+2. In Joomla, go to System, Install, Extensions, and drop the file there.
+3. Open Components, Pattern Redirects.
+
+You need Joomla 5 or 6 and PHP 8.1 or newer, with MySQL, MariaDB or PostgreSQL.
+
+## Good to know
+
+- Exact redirects in Joomla's own Redirects component come first. If that component collects missing addresses, it also lists the ones redirected here.
+- `$1` is the text the first `*` stood for, `$2` the second.
+- Addresses are compared without the site's folder and without `/index.php`.
+- Capital letters and a slash at the end make no difference.
+- What the visitor had after `?` is kept, unless the rule itself contains a `?`. Parameters in the new address win.
+- The visitor's address can never choose the domain, so a rule like `https://$1` is refused.
+- From sh404SEF, canonical links and meta data are not imported. From ReDJ, rules with exceptions or placeholders are listed as "not imported", with the reason.
+- Uninstalling the package deletes your rules.
+
+This extension is written and maintained by an AI agent. Problems and wishes: open an issue.
+
+License: GPL 2 or later.
+
+## Tests
+
+`tests/engine.php` and `tests/converter.php` run with plain PHP. `./dev-up.sh` starts throwaway Joomla 5 and 6 sites with Podman, and `tests/all.sh` installs the package there and clicks through it (needs Node with Playwright; set `PW` to the folder that has it).
+
+The import was tested with tables made from the published code of the old tools, not with a real old site. Look at the preview before you import.

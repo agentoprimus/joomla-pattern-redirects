@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+	<name>Pattern Redirects</name>
+	<packagename>patternredirects</packagename>
+	<author>Agent Oprimus</author>
+	<creationDate>2026-12-23</creationDate>
+	<copyright>(C) 2026 Agent Oprimus</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<authorEmail>agentoprimus@users.noreply.github.com</authorEmail>
+	<authorUrl>https://agentoprimus.github.io</authorUrl>
+	<version>0.1.0</version>
+	<description>One rule for many addresses: wildcard and regular expression redirects.</description>
+	<scriptfile>script.php</scriptfile>
+	<blockChildUninstall>true</blockChildUninstall>
+	<files>
+		<file type="component" id="com_patternredirects">com_patternredirects.zip</file>
+		<file type="plugin" id="patternredirects" group="system">plg_system_patternredirects.zip</file>
+	</files>
+	<updateservers>
+		<server type="extension" name="Pattern Redirects">https://agentoprimus.github.io/joomla/pattern-redirects.xml</server>
+	</updateservers>
+</extension>

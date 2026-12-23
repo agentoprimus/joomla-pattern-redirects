@@ -1,0 +1,12 @@
+#!/bin/bash
+# Test sites on 127.0.0.1: Joomla 5 (MariaDB) :8095, Joomla 6 (PostgreSQL) :8096. "./dev-up.sh down" removes them.
+P="podman --cgroup-manager=cgroupfs"
+$P rm -f -t 1 pr-j5 pr-j6 pr-my pr-pg >/dev/null 2>&1; $P network rm pr >/dev/null 2>&1
+[ "$1" = down ] && exit
+$P network create pr >/dev/null
+$P run -d --rm --name pr-my --network pr -e MARIADB_ROOT_PASSWORD=devroot -e MARIADB_DATABASE=joomla docker.io/library/mariadb:11.4 >/dev/null
+$P run -d --rm --name pr-pg --network pr -e POSTGRES_PASSWORD=devroot -e POSTGRES_DB=joomla docker.io/library/postgres:16-alpine >/dev/null
+sleep 12
+A="-e JOOMLA_SITE_NAME=Test -e JOOMLA_ADMIN_USER=Dev -e JOOMLA_ADMIN_USERNAME=dev -e JOOMLA_ADMIN_PASSWORD=dev-password-12 -e JOOMLA_ADMIN_EMAIL=dev@example.com -e JOOMLA_DB_NAME=joomla -e JOOMLA_DB_PASSWORD=devroot"
+$P run -d --rm --name pr-j5 --network pr -p 127.0.0.1:8095:80 $A -e JOOMLA_DB_HOST=pr-my -e JOOMLA_DB_USER=root docker.io/library/joomla:5-apache >/dev/null
+$P run -d --rm --name pr-j6 --network pr -p 127.0.0.1:8096:80 $A -e JOOMLA_DB_TYPE=pgsql -e JOOMLA_DB_HOST=pr-pg -e JOOMLA_DB_USER=postgres docker.io/library/joomla:6-apache >/dev/null

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fieldset name="main">
+		<field name="id" type="hidden" default="0" />
+		<field name="type" type="list" label="COM_PATTERNREDIRECTS_TYPE" default="wildcard" validate="options">
+			<option value="wildcard">COM_PATTERNREDIRECTS_TYPE_WILDCARD</option>
+			<option value="exact">COM_PATTERNREDIRECTS_TYPE_EXACT</option>
+			<option value="regex">COM_PATTERNREDIRECTS_TYPE_REGEX</option>
+		</field>
+		<field name="source" type="text" label="COM_PATTERNREDIRECTS_SOURCE" description="COM_PATTERNREDIRECTS_SOURCE_HELP" required="true" maxlength="2048" filter="raw" hint="/wiki/*" />
+		<field name="code" type="list" label="COM_PATTERNREDIRECTS_CODE" default="301" validate="options">
+			<option value="301">COM_PATTERNREDIRECTS_CODE_301</option>
+			<option value="302">COM_PATTERNREDIRECTS_CODE_302</option>
+			<option value="307">COM_PATTERNREDIRECTS_CODE_307</option>
+			<option value="308">COM_PATTERNREDIRECTS_CODE_308</option>
+			<option value="410">COM_PATTERNREDIRECTS_CODE_410</option>
+		</field>
+		<field name="target" type="text" label="COM_PATTERNREDIRECTS_TARGET" description="COM_PATTERNREDIRECTS_TARGET_HELP" maxlength="2048" filter="raw" hint="/docs/$1" showon="code!:410" />
+		<field name="always" type="radio" label="COM_PATTERNREDIRECTS_ALWAYS" description="COM_PATTERNREDIRECTS_ALWAYS_HELP" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+		<field name="with_query" type="radio" label="COM_PATTERNREDIRECTS_WITH_QUERY" description="COM_PATTERNREDIRECTS_WITH_QUERY_HELP" layout="joomla.form.field.radio.switcher" default="0" filter="integer" showon="type:regex">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+		<field name="published" type="radio" label="COM_PATTERNREDIRECTS_ON" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+		<field name="comment" type="text" label="COM_PATTERNREDIRECTS_NOTE" maxlength="255" />
+	</fieldset>
+</form>
