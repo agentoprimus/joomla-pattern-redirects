@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test sites on 127.0.0.1: Joomla 5 (MariaDB) :8095, Joomla 6 (PostgreSQL) :8096. "./dev-up.sh down" removes them.
 P="podman --cgroup-manager=cgroupfs"
-$P rm -f -t 1 pr-j5 pr-j6 pr-my pr-pg >/dev/null 2>&1; $P network rm pr >/dev/null 2>&1
+$P rm -f -v -t 1 pr-j5 pr-j6 pr-my pr-pg >/dev/null 2>&1; $P network rm pr >/dev/null 2>&1
 [ "$1" = down ] && exit
 $P network create pr >/dev/null
 $P run -d --rm --name pr-my --network pr -e MARIADB_ROOT_PASSWORD=devroot -e MARIADB_DATABASE=joomla docker.io/library/mariadb:11.4 >/dev/null
