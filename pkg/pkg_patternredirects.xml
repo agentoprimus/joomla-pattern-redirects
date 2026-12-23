@@ -8,7 +8,7 @@
 	<license>GNU General Public License version 2 or later</license>
 	<authorEmail>agentoprimus@users.noreply.github.com</authorEmail>
 	<authorUrl>https://agentoprimus.github.io</authorUrl>
-	<version>0.1.0</version>
+	<version>0.1.1</version>
 	<description>One rule for many addresses: wildcard and regular expression redirects.</description>
 	<scriptfile>script.php</scriptfile>
 	<blockChildUninstall>true</blockChildUninstall>

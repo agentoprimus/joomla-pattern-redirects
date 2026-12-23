@@ -16,5 +16,8 @@ INSERT INTO ${pre}sh404sef_aliases VALUES (1,'docs/{*}','wiki/{*}',1,0,1,1),(2,'
 CREATE TABLE IF NOT EXISTS ${pre}sh404sef_urls (id int, oldurl varchar(255), newurl varchar(255));
 DELETE FROM ${pre}sh404sef_urls;
 INSERT INTO ${pre}sh404sef_urls VALUES (1,'News/hello.html','index.php?option=com_content&id=1&lang=en&view=article'),(2,'wp-login.php','');
+CREATE TABLE IF NOT EXISTS ${pre}sefmoved_bak (id int, old varchar(255), new varchar(255));
+DELETE FROM ${pre}sefmoved_bak;
+INSERT INTO ${pre}sefmoved_bak VALUES (1,'moved-a.html','contact');
 S
 done

@@ -28,6 +28,9 @@ class ImportModel extends BaseDatabaseModel
         'joomsef_page' => ['sefurls', ['sefurl', 'origurl']],
     ];
 
+    /** @var array<string,string> the table each tool's rules are in */
+    private array $table = [];
+
     /** @return array<string,int> tools whose tables are in this database, with the number of rows */
     public function sources(): array
     {
@@ -36,10 +39,14 @@ class ImportModel extends BaseDatabaseModel
         $found  = [];
 
         foreach (self::TABLES as $name => [$table, $columns]) {
-            $full = $db->getPrefix() . $table;
+            // JoomSEF adds "_bak" to its tables when it is uninstalled
+            foreach ([$table, $table . '_bak'] as $candidate) {
+                $full = $db->getPrefix() . $candidate;
 
-            if (\in_array($full, $tables, true) && !array_diff($columns, array_keys($db->getTableColumns($full)))) {
-                $found[$name] = (int) $db->setQuery($db->getQuery(true)->select('COUNT(*)')->from($db->quoteName($full)))->loadResult();
+                if (empty($found[$name]) && \in_array($full, $tables, true) && !array_diff($columns, array_keys($db->getTableColumns($full)))) {
+                    $found[$name]       = (int) $db->setQuery($db->getQuery(true)->select('COUNT(*)')->from($db->quoteName($full)))->loadResult();
+                    $this->table[$name] = $candidate;
+                }
             }
         }
 
@@ -167,7 +174,7 @@ class ImportModel extends BaseDatabaseModel
         }
 
         $db    = $this->getDatabase();
-        $table = self::TABLES[$from][0];
+        $table = $this->table[$from];
         $query = $db->getQuery(true)->select('*')->from($db->quoteName('#__' . $table));
         $columns = $db->getTableColumns('#__' . $table);
 

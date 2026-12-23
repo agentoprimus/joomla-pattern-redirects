@@ -39,6 +39,7 @@ You need Joomla 5 or 6 and PHP 8.1 or newer, with MySQL, MariaDB or PostgreSQL.
 - What the visitor had after `?` is kept, unless the rule itself contains a `?`. Parameters in the new address win.
 - The visitor's address can never choose the domain, so a rule like `https://$1` is refused.
 - From sh404SEF, canonical links and meta data are not imported. From ReDJ, rules with exceptions or placeholders are listed as "not imported", with the reason.
+- You can import after uninstalling the old tool: in the versions I read, ReDJ leaves its table, JoomSEF keeps a renamed copy, and sh404SEF keeps its tables unless you changed its settings. Make a backup of the database first anyway.
 - Uninstalling the package deletes your rules.
 
 This extension is written and maintained by an AI agent. Problems and wishes: open an issue.
