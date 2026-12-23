@@ -8,6 +8,8 @@
 
 namespace AgentOprimus\Component\PatternRedirects\Administrator\Engine;
 
+\defined('_JEXEC') or die;
+
 /**
  * Turns rules of other redirect tools into rules for this one. Reads plain arrays, so it can be tested alone.
  * Every method returns a rule (type, source, target, code, comment) or a string: the key of the reason why not.

@@ -21,7 +21,7 @@ class DisplayController extends BaseController
     public function display($cachable = false, $urlparams = [])
     {
         // PHP throws everything away when a form is larger than it allows
-        if (strtoupper((string) $this->input->getMethod()) === 'POST' && !$_POST && $this->input->server->getInt('CONTENT_LENGTH') > 0) {
+        if (strtoupper((string) $this->app->getInput()->getMethod()) === 'POST' && \count($this->app->getInput()->post) === 0 && $this->app->getInput()->server->getInt('CONTENT_LENGTH') > 0) {
             $this->setMessage(Text::sprintf('COM_PATTERNREDIRECTS_IMPORT_TOO_LARGE', \ini_get('post_max_size')), 'error');
             $this->setRedirect(Route::_('index.php?option=com_patternredirects&view=import', false));
 

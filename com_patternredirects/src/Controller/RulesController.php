@@ -29,7 +29,7 @@ class RulesController extends AdminController
     public function test(): void
     {
         $this->checkToken();
-        $address = Rules::tidySource((string) $this->input->post->getRaw('test_address', ''), Uri::root());
+        $address = Rules::tidySource((string) $this->app->getInput()->post->getRaw('test_address', ''), Uri::root());
         $this->app->setUserState('com_patternredirects.test', $address);
         $this->setRedirect(Route::_('index.php?option=com_patternredirects&view=rules', false));
 

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace AgentOprimus\Component\PatternRedirects\Administrator\Engine;
 
-// No _JEXEC check: this file only declares a class and is also used by the tests.
+\defined('_JEXEC') or die;
 
 /** Decides where an address goes. Knows nothing about Joomla, so it can be tested alone. */
 final class Engine

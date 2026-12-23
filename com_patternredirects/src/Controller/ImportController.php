@@ -22,7 +22,7 @@ class ImportController extends BaseController
     public function preview(): void
     {
         $this->allowed();
-        $file  = $this->input->files->get('import_file', null, 'raw');
+        $file  = $this->app->getInput()->files->get('import_file', null, 'raw');
         $error = $file['error'] ?? UPLOAD_ERR_NO_FILE;
 
         if (!\in_array($error, [UPLOAD_ERR_OK, UPLOAD_ERR_NO_FILE], true)) {
@@ -33,11 +33,11 @@ class ImportController extends BaseController
         }
 
         if (\is_array($file) && $error === UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name'])) {
-            $this->input->post->set('import_text', Converter::utf8((string) file_get_contents($file['tmp_name'])));
+            $this->app->getInput()->post->set('import_text', Converter::utf8((string) file_get_contents($file['tmp_name'])));
         }
 
-        $this->input->set('view', 'import');
-        $this->input->set('preview', 1);
+        $this->app->getInput()->set('view', 'import');
+        $this->app->getInput()->set('preview', 1);
         $this->display();
     }
 
@@ -47,9 +47,9 @@ class ImportController extends BaseController
         /** @var \AgentOprimus\Component\PatternRedirects\Administrator\Model\ImportModel $model */
         $model = $this->getModel('Import', 'Administrator');
         [$added, $known] = $model->save($model->read(
-            $this->input->post->getCmd('import_from', ''),
-            $this->input->post->getRaw('import_text', '')
-        ), $this->input->post->getInt('import_enable', 0) === 1);
+            $this->app->getInput()->post->getCmd('import_from', ''),
+            $this->app->getInput()->post->getRaw('import_text', '')
+        ), $this->app->getInput()->post->getInt('import_enable', 0) === 1);
         $this->setMessage(Text::sprintf('COM_PATTERNREDIRECTS_IMPORT_DONE', $added, $known));
         $this->setRedirect(Route::_('index.php?option=com_patternredirects&view=rules', false));
     }

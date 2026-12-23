@@ -1,4 +1,5 @@
 <?php
+\define('_JEXEC', 1);
 require __DIR__ . '/../com_patternredirects/src/Engine/Engine.php';
 use AgentOprimus\Component\PatternRedirects\Administrator\Engine\Engine;
 $bad = 0; $n = 0;
