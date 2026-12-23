@@ -14,6 +14,11 @@ use Joomla\CMS\Router\Route;
 
 /** @var \AgentOprimus\Component\PatternRedirects\Administrator\View\Import\HtmlView $this */
 $action = Route::_('index.php?option=com_patternredirects');
+
+// Whoever chooses a file or pastes lines wants those, not the table that happens to be selected
+$this->getDocument()->getWebAssetManager()->addInlineScript(
+    "document.addEventListener('input', (e) => { if (['import_file', 'import_text'].includes(e.target.id) && e.target.value) { document.getElementById('from_csv').checked = true; } });"
+);
 ?>
 <form action="<?php echo $action; ?>" method="post" enctype="multipart/form-data" class="card mb-3">
     <div class="card-body">

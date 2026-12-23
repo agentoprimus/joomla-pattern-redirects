@@ -49,6 +49,7 @@ is('import aliases', await imp('sh404_alias'), /1 rules can be imported, 1 can't
 is('import pages', await imp('sh404_page'), /1 rules can be imported, 1 can't[\s\S]*1 rules added/);
 is('import JoomSEF after its uninstall', await imp('joomsef_move'), /1 rules can be imported, 0 can't[\s\S]*1 rules added/); is('JoomSEF rule', await get('/moved-a.html'), '301 /contact');
 is('import CSV', await imp('csv', 'from;to\n/ü/*;/u/$1\n/s;/t;302\n/bad;javascript:x\n'), /2 rules can be imported, 2 can't[\s\S]*2 rules added/);
+await open('&view=import'); const from = () => p.locator('[name=import_from]:checked').first().inputValue(); const before = await from(); await p.fill('#import_text', '/a,/b'); is('pasting lines selects CSV', before + ' ' + await from(), 'redj csv');
 is('again', await imp('csv', '/s,/t'), /0 rules added. 1 were/);
 is('ReDJ rule', await get('/kontakt.html'), '301 /contact'); is('page rule', await get('/News/hello.html'), /^301 \/.*(1|hello)/); is('CSV rule', await get('/%C3%BC/a'), '301 /u/a');
 await open('&filter[search]=zzz'); await open('&filter[search]=wiki'); is('search', await p.locator('#ruleList tbody tr').count(), 1); await open('&filter[search]=');

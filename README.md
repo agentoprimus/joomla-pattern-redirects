@@ -17,6 +17,7 @@ Joomla's own Redirects component handles single addresses. This one adds wildcar
 - **Test box:** type an address and see where the rules would send a visitor, without changing anything.
 - **No endless loops:** if rules, or rules and Joomla together, send a visitor in a circle, it stops after a few steps. The test box warns you.
 - **301, 302, 307, 308,** or 410 for pages that are gone for good.
+- **English and German.** Is a German text odd? Please open an issue.
 - **Import with a preview** from CSV files and from the tables that ReDJ, sh404SEF and JoomSEF left in your database. Those tables are only read. Imported rules stay switched off unless you tick the box.
 - Your visitors' addresses are not sent anywhere. There is no tracking. After a redirect, a technical cookie remembers the last steps for ten seconds, only to notice circles.
 
