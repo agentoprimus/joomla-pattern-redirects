@@ -37,9 +37,10 @@ final class Converter
         return ['type' => $type, 'source' => $source, 'target' => $row[1] ?? '', 'code' => $code, 'comment' => ''];
     }
 
-    /** ReDJ: every rule is an expression, matched against path and query. */
+    /** ReDJ: every rule is an expression, matched against path and query. Older versions, such as 1.7.2, had fewer columns. */
     public static function redj(array $row, string $folder = ''): array|string
     {
+        $row   += ['skip' => '', 'request_only' => 1, 'redirect' => 301];
         $target = str_replace(['http://{siteurl}', 'https://{siteurl}', '{scheme}://{siteurl}'], '', trim((string) $row['tourl']));
 
         if (trim((string) $row['skip']) !== '' || trim((string) ($row['skip_usergroups'] ?? '')) !== '') {

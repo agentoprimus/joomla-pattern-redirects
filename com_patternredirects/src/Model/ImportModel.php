@@ -21,7 +21,7 @@ use Joomla\CMS\Uri\Uri;
 class ImportModel extends BaseDatabaseModel
 {
     private const TABLES = [
-        'redj'         => ['redj_redirects', ['fromurl', 'tourl', 'skip', 'redirect', 'request_only', 'published']],
+        'redj'         => ['redj_redirects', ['fromurl', 'tourl']],
         'sh404_alias'  => ['sh404sef_aliases', ['alias', 'newurl']],
         'sh404_page'   => ['sh404sef_urls', ['oldurl', 'newurl']],
         'joomsef_move' => ['sefmoved', ['old', 'new']],
@@ -189,7 +189,7 @@ class ImportModel extends BaseDatabaseModel
         foreach ($db->setQuery($query)->getIterator() as $object) {
             $row = (array) $object;
             yield match ($from) {
-                'redj'         => [$row['fromurl'], (int) $row['published'] === 1 ? Converter::redj($row, Uri::root(true)) : 'off'],
+                'redj'         => [$row['fromurl'], (int) ($row['published'] ?? 1) === 1 ? Converter::redj($row, Uri::root(true)) : 'off'],
                 'sh404_alias'  => [$row['alias'], (int) ($row['state'] ?? 1) === 1 ? Converter::sh404Alias($row) : 'off'],
                 'sh404_page'   => [$row['oldurl'], Converter::page($row['oldurl'], $row['newurl'])],
                 'joomsef_move' => [$row['old'], ['type' => 'exact', 'source' => $row['old'], 'target' => $row['new'], 'code' => 301, 'comment' => '']],

@@ -20,6 +20,7 @@ is('redj macro', redj('^/a$', '{path}/b'), 'macro');
 is('redj skip', redj('^/a$', '/b', ['skip' => 'x']), 'conditions');
 is('redj full', redj('a', '/b', ['request_only' => 0]), 'full_address');
 is('redj 200', redj('^/a$', '/b', ['redirect' => 200]), 'not_redirect');
+is('redj 1.7.2 had fewer columns', s(Converter::redj(['fromurl' => '^/a$', 'tourl' => '/b', 'redirect' => 307, 'request_only' => 1])), 'exact /a > /b 307');
 is('redj sees the query', Converter::redj(['fromurl' => 'print=1$', 'tourl' => '/p', 'skip' => '', 'request_only' => 1, 'redirect' => 301])['with_query'], 1);
 is('redj index.php', redj('^/index.php/foo', '/b'), 'regex ^/foo > /b 301'); is('redj index[.]php', redj('^/index[.]php/foo', '/b'), 'regex ^/foo > /b 301'); is('redj escaped', redj('^/index\\.php/foo$', '/b'), 'exact /foo > /b 301');
 is('redj folder', s(Converter::redj(['fromurl' => '^/sub/old$', 'tourl' => '/b', 'skip' => '', 'request_only' => 1, 'redirect' => 301], '/sub')), 'exact /old > /b 301');
