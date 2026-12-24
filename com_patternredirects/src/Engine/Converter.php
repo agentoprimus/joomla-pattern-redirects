@@ -37,7 +37,7 @@ final class Converter
         return ['type' => $type, 'source' => $source, 'target' => $row[1] ?? '', 'code' => $code, 'comment' => ''];
     }
 
-    /** ReDJ: every rule is an expression, matched against path and query. Older versions, such as 1.7.2, had fewer columns. */
+    /** ReDJ: every rule is an expression, matched against path and query. Versions before 1.7.3 had fewer columns. */
     public static function redj(array $row, string $folder = ''): array|string
     {
         $row   += ['skip' => '', 'request_only' => 1, 'redirect' => 301];
