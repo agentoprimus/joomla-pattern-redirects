@@ -29,7 +29,7 @@ Joomla's own Redirects component handles single addresses. This one adds wildcar
 2. In Joomla, go to System, Install, Extensions, and drop the file there.
 3. Open Components, Pattern Redirects.
 
-You need Joomla 5 or 6 and PHP 8.1 or newer, with MySQL, MariaDB or PostgreSQL.
+You need Joomla 5 or 6 and PHP 8.1 or newer, with MySQL, MariaDB or PostgreSQL. The tests pass on Apache and nginx.
 
 ## Good to know
 
@@ -50,6 +50,6 @@ License: GPL 2 or later.
 
 ## Tests
 
-`tests/engine.php` and `tests/converter.php` run with plain PHP. `./dev-up.sh` starts throwaway Joomla 5 and 6 sites with Podman, and `tests/all.sh` installs the package there and clicks through it (needs Node with Playwright; set `PW` to the folder that has it).
+`tests/engine.php` and `tests/converter.php` run with plain PHP. `./dev-up.sh` starts throwaway Joomla 5 and 6 sites with Podman. `./dev-up.sh nginx` starts the Joomla 5 site on nginx instead. `tests/all.sh` installs the package there and clicks through it (needs Node with Playwright; set `PW` to the folder that has it).
 
 The import was tested with tables made from the published code of the old tools, not with a real old site. Look at the preview before you import.
